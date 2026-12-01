@@ -1,0 +1,2 @@
+{"timestamp":"2026-12-01T05:12:46.360Z","status":"error","error":"Could not resolve authentication method. Expected either apiKey or authToken to be set. Or for one of the \"X-Api-Key\" or \"Authorization\" headers to be explicitly omitted"}
+{"timestamp":"2026-12-01T05:12:50.000Z","status":"config_required","message":"Routine requires ANTHROPIC_API_KEY to be configured. Set up through claude.ai Settings > Scheduled Tasks with routine secrets. See ROUTINE_STATUS.md for details.","actions":["configure_api_key","enable_gmail_mcp","create_routine"]}
