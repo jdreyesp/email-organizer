@@ -1,0 +1,17 @@
+#!/bin/bash
+# Try to find information about available Gmail MCP tools
+echo "Checking for Gmail MCP documentation..."
+echo ""
+echo "Gmail is connected and enabled per ListConnectors output:"
+echo "- installedServerId: c79df1bd-c7d6-4ca4-a04e-ab6b016c6169"
+echo "- enabledInChat: true"
+echo ""
+echo "Standard Gmail MCP tool patterns would be:"
+echo "  - mcp__gmail__list_messages"
+echo "  - mcp__gmail__get_message"
+echo "  - mcp__gmail__modify_message"
+echo "  - mcp__gmail__create_label"
+echo "  - mcp__gmail__list_labels"
+echo "  - mcp__gmail__send_message"
+echo ""
+echo "To use these tools, they should be directly callable from Claude."
