@@ -1,0 +1,2 @@
+{"timestamp":"2026-12-07T05:11:56.684Z","status":"error","error":"Could not resolve authentication method. Expected either apiKey or authToken to be set. Or for one of the \"X-Api-Key\" or \"Authorization\" headers to be explicitly omitted"}
+{"timestamp":"2026-12-07T05:12:20.301Z","status":"error","error":"Gmail MCP not enabled in routine session","details":"Gmail connector is connected to account but tools not available. Configure Gmail MCP in routine settings and re-run.","failureType":"configuration"}
