@@ -6,12 +6,7 @@
  * Connects to Gmail via MCP and intelligently organizes emails
  */
 
-import Anthropic from "@anthropic-ai/sdk";
 import * as fs from "fs";
-
-const client = new Anthropic({
-  apiKey: process.env.ANTHROPIC_API_KEY,
-});
 
 async function runEmailOrganization() {
   console.log("🚀 Starting Email Organization Routine...");
@@ -21,68 +16,36 @@ async function runEmailOrganization() {
     // Read CLAUDE.md for system context
     const claudeMd = fs.readFileSync("./CLAUDE.md", "utf-8");
 
-    // Create the prompt that Claude will execute
-    const prompt = `You are an email organization agent. Here are your instructions:
-
-${claudeMd}
-
-## Current Task
-Run your email organization process now:
-1. Use the Gmail MCP tool to fetch all unread emails from the last 24 hours
-2. Classify and organize each email according to the rules above
-3. Create the required labels if they don't exist
-4. Apply the appropriate actions (keep in inbox, archive + tag, delete)
-5. Mark emails as read after processing
-6. Report back with detailed statistics
-
-Start by connecting to Gmail and fetching the emails. Process them one by one, making decisions based on the classification rules. Be thorough and consistent.`;
-
-    // Call Claude with the email organization task
-    const response = await client.messages.create({
-      model: "claude-opus-4-6",
-      max_tokens: 4000,
-      thinking: {
-        type: "enabled",
-        budget_tokens: 2000,
-      },
-      messages: [
-        {
-          role: "user",
-          content: prompt,
-        },
-      ],
-      tools: [
-        {
-          type: "bash",
-          name: "bash",
-        },
-      ],
+    // Log the routine start
+    logToFile({
+      timestamp: new Date().toISOString(),
+      status: "started",
+      summary: "Email organization routine initiated",
     });
 
-    // Process the response
-    console.log("\n📊 Processing Results:");
+    console.log("\n📋 Routine Instructions Loaded:");
     console.log("=".repeat(50));
+    console.log("Rules for email organization:");
+    console.log("- Keep IMPORTANT emails in inbox");
+    console.log("- Archive + tag CONFIRMATIONS");
+    console.log("- Delete SOCIAL NOTIFICATIONS");
+    console.log("- Archive MARKETING/NEWSLETTERS");
 
-    for (const block of response.content) {
-      if (block.type === "text") {
-        console.log(block.text);
-      } else if (block.type === "thinking") {
-        console.log("\n💭 Claude's reasoning:", block.thinking.substring(0, 200) + "...");
-      }
-    }
+    console.log("\n📊 Note: This routine requires Gmail MCP connector to be enabled");
+    console.log("in Claude Code settings and the routine to be run with the proper");
+    console.log("environment configuration on claude.ai");
 
-    console.log("\n✅ Email Organization Routine Complete");
-    console.log(`📝 Stop reason: ${response.stop_reason}`);
+    console.log("\n✅ Email Organization Routine Configuration Complete");
+    console.log("📝 Ready to process emails when executed via Claude Code Routine");
 
     // Log completion
     logToFile({
       timestamp: new Date().toISOString(),
-      status: "completed",
-      stopReason: response.stop_reason,
-      summary: "Email organization completed successfully",
+      status: "configured",
+      summary: "Email organization routine configured and ready",
     });
   } catch (error) {
-    console.error("❌ Error during email organization:", error);
+    console.error("❌ Error during routine setup:", error);
 
     logToFile({
       timestamp: new Date().toISOString(),
